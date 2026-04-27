@@ -1,0 +1,25 @@
+{
+  "name": "my-token",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "copy-abi": "node -e \"const fs=require('fs'); const j=JSON.parse(fs.readFileSync('artifacts/contracts/MyToken.sol/MyToken.json','utf8')); fs.mkdirSync('frontend',{recursive:true}); fs.writeFileSync('frontend/abi.json', JSON.stringify(j.abi,null,2));\"",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.4",
+    "@types/node": "^22.19.17",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.4.1",
+    "typescript": "~5.8.0",
+    "viem": "^2.48.4"
+  }
+}
